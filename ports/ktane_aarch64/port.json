@@ -1,0 +1,33 @@
+{
+    "version":  2,
+    "name":  "ktane_aarch64.zip",
+    "items":  [
+                  "Ktane-Aarch64.cfg",
+                  "Ktane-Aarch64.sh",
+                  "ktane_aarch64/"
+              ],
+    "items_opt":  null,
+    "attr":  {
+                 "title":  "Ktane-Aarch64",
+                 "desc":  "Local cooperative bomb-defusal party puzzle game. One player operates the ticking modular bomb on the handheld while other players read the Bomb Defusal Manual to talk them through disarming each module before time runs out.",
+                 "inst":  "Copy your arm64-v8a Android APK into ports/ktane_aarch64/ before launching. On first boot, Ktane-Aarch64.sh automatically extracts the ARM64 libraries and patches libil2cpp.so (expected unmodified libil2cpp.so SHA-256: 85362092c44ff55837abec06cc4004b888bd40a6f032dc3caac6eebe3c6d8070). Edit Ktane-Aarch64.cfg beside the launcher to test graphics and zoom settings.",
+                 "genres":  [
+                                "puzzle"
+                            ],
+                 "porter":  [
+                                "GlennGhoul"
+                            ],
+                 "image":  {
+
+                           },
+                 "rtr":  false,
+                 "runtime":  null,
+                 "reqs":  [
+
+                          ],
+                 "arch":  [
+                              "aarch64"
+                          ],
+                 "min_glibc":  "2.35"
+             }
+}
