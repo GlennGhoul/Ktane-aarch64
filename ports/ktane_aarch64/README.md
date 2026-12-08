@@ -61,4 +61,4 @@ The graphic settings are pretty effective to save power/improve performance for 
 
 ## Thanks
 
-Thanks to **Steel Crate Games** for creating *Keep Talking and Nobody Explodes*, **wild1walker** for the open-source portmaster-unity (ua_host64) runtime, and **GlennGhoul** for packaging and porting to PortMaster.
+Thanks to **Steel Crate Games** for creating the amazing *Keep Talking and Nobody Explodes* and **wild1walker** for the open-source portmaster-unity (ua_host64) runtime, same thing that powered the recently ported Cuphead game!

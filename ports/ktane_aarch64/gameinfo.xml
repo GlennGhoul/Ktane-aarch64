@@ -3,7 +3,7 @@
   <game>
     <path>./Ktane-Aarch64.sh</path>
     <name>Ktane-Aarch64</name>
-    <desc>Local cooperative bomb-defusal party puzzle game. One player operates the ticking modular bomb on the handheld while other players read the Bomb Defusal Manual to talk them through disarming each module before time runs out.</desc>
+    <desc>Yap with your friends and go boom together in this legendary local cooperative bomb-defusal party puzzle game! One player operates the ticking modular bomb on the handheld while other players read the Bomb Defusal Manual to talk them through disarming each module before time runs out.</desc>
     <image>./ktane_aarch64/screenshot.png</image>
     <developer>Steel Crate Games</developer>
     <publisher>Steel Crate Games</publisher>
