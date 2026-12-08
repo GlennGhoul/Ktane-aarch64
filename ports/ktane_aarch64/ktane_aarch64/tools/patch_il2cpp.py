@@ -1023,11 +1023,15 @@ def read_zoom_setting(name, default, minimum, maximum):
 
 
 def main():
-    if len(sys.argv) != 2:
-        print("Usage: patch_il2cpp.py <path_to_libil2cpp.so>")
+    args = sys.argv[1:]
+    quiet = args[:1] == ["--quiet"]
+    if quiet:
+        args = args[1:]
+    if len(args) != 1:
+        print("Usage: patch_il2cpp.py [--quiet] <path_to_libil2cpp.so>")
         return 1
 
-    target = sys.argv[1]
+    target = args[0]
     object_zoom = read_zoom_setting(
         "UA_OBJECT_ZOOM_SPEED", OBJECT_ZOOM_DEFAULT, OBJECT_ZOOM_MIN, OBJECT_ZOOM_MAX
     )
@@ -1069,14 +1073,15 @@ def main():
             print(f"ERROR: Could not write patched libil2cpp.so: {exc}")
             return 1
 
-    print(f"Object-camera zoom speed: {object_zoom:g}")
-    print(f"Bomb-report zoom: {report_zoom:g}")
-    if digest == ORIG_SHA256:
-        print(f"Successfully applied {len(PATCHES)} byte patch(es) to libil2cpp.so.")
-    elif patched_digest == digest:
-        print("libil2cpp.so already has the requested patches and zoom settings.")
-    else:
-        print("Updated libil2cpp.so patches and zoom settings.")
+    if not quiet:
+        print(f"Object-camera zoom speed: {object_zoom:g}")
+        print(f"Bomb-report zoom: {report_zoom:g}")
+        if digest == ORIG_SHA256:
+            print(f"Successfully applied {len(PATCHES)} byte patch(es) to libil2cpp.so.")
+        elif patched_digest == digest:
+            print("libil2cpp.so already has the requested patches and zoom settings.")
+        else:
+            print("Updated libil2cpp.so patches and zoom settings.")
     return 0
 
 if __name__ == "__main__":

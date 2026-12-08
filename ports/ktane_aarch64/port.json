@@ -1,5 +1,5 @@
 {
-    "version":  2,
+    "version":  1,
     "name":  "ktane_aarch64.zip",
     "items":  [
                   "Ktane-Aarch64.sh",
@@ -7,9 +7,9 @@
               ],
     "items_opt":  null,
     "attr":  {
-                 "title":  "Ktane-Aarch64",
-                 "desc":  "Local cooperative bomb-defusal party puzzle game. One player operates the ticking modular bomb on the handheld while other players read the Bomb Defusal Manual to talk them through disarming each module before time runs out.",
-                 "inst":  "Copy your arm64-v8a Android APK into ports/ktane_aarch64/ before launching. On first boot, Ktane-Aarch64.sh automatically extracts the ARM64 libraries and patches libil2cpp.so (expected unmodified libil2cpp.so SHA-256: 85362092c44ff55837abec06cc4004b888bd40a6f032dc3caac6eebe3c6d8070). Edit ktane_aarch64/Ktane-Aarch64.cfg beside ua_host64 to change runtime settings.",
+                 "title":  "Keep Talking and Nobody Explodes",
+                 "desc":  "Yap with your friends and go boom together in this legendary local cooperative, bomb-defusal puzzle party game, now playable on Aarch64 Linux handhelds through Portmaster! Playable on devices without joysticks! Quality-of-life zoom feature to help with readability on smaller displays! And more! One player operates the ticking modular bomb on the handheld while other players read the Bomb Defusal Manual to talk them through disarming before time runs out. Remember to grab the defusal manual at www.bombmanual.com, have fun!",
+                 "inst":  "Copy your legally obtained v1.10.15 Android APK into ports/ktane_aarch64/ before launching (many tutorials to extract from your Android phone on Google Search). On first boot, Ktane-Aarch64.sh automatically extracts the ARM64 libraries and patches libil2cpp.so (expected unmodified libil2cpp.so SHA-256: 85362092c44ff55837abec06cc4004b888bd40a6f032dc3caac6eebe3c6d8070). Additionally, edit ktane_aarch64/Ktane-Aarch64.cfg beside ua_host64 to change graphic and other utility settings.",
                  "genres":  [
                                 "puzzle"
                             ],

@@ -119,7 +119,6 @@ load_runtime_config() {
         continue
         ;;
     esac
-    echo "[port] Runtime override: $key=$value"
   done < "$config"
 }
 
@@ -144,8 +143,7 @@ if [ ! -f "$GAMEDIR/lib/.patched" ]; then
 
 fi
 
-pm_message "Applying game, controller, and zoom patches..."
-if python3 "$RUNTIMEDIR/tools/patch_il2cpp.py" "$GAMEDIR/lib/libil2cpp.so"; then
+if python3 "$RUNTIMEDIR/tools/patch_il2cpp.py" --quiet "$GAMEDIR/lib/libil2cpp.so"; then
   touch "$GAMEDIR/lib/.patched"
 else
   pm_message "APK version mismatch or patch failure! Check log.txt for details."
