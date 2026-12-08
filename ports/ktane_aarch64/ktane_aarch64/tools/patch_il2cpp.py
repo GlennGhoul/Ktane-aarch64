@@ -6,10 +6,17 @@ import struct
 import sys
 
 ORIG_SHA256 = "85362092c44ff55837abec06cc4004b888bd40a6f032dc3caac6eebe3c6d8070"
-PATCHED_SHA256 = "2f0a3c6bf7096a922879c6395fa0c20f6a919e01d9c59f005569eb6d43e4abeb"
+PATCHED_SHA256 = "f49082d573642793fd50d07997ef9a049518da77d9174550bd3e10fd62fc1da9"
+PREVIOUS_PATCHED_SHA256S = (
+    "a432bd9bedd5c1f517bb40ea4a022c9d50c8d7e5ac40d0627799ad73192c3e98",
+    "2f0a3c6bf7096a922879c6395fa0c20f6a919e01d9c59f005569eb6d43e4abeb",
+    "23262942e237198ba0f12166d9c1571d5fd2fe38bbeb0a7a2a19c8e0462e369c",
+    "f06c45e14cb34aea5ce5849e3ad4408bc1c4a079ee793661db82563f2c5f90cd",
+)
 
 OBJECT_ZOOM_DEFAULT = 0.5
-REPORT_ZOOM_DEFAULT = 0.12
+REPORT_ZOOM_DEFAULT = 0.15
+LEGACY_REPORT_ZOOM_DEFAULT = 0.12
 OBJECT_ZOOM_MIN = 0.0
 OBJECT_ZOOM_MAX = 5.0
 REPORT_ZOOM_MIN = 0.01
@@ -18,6 +25,8 @@ OBJECT_ZOOM_INSN = 0x1631AF8
 OBJECT_ZOOM_LITERAL = 0x1631BC8
 REPORT_ZOOM_MOVZ = 0x1631CDC
 REPORT_ZOOM_MOVK = 0x1631CE0
+LOOK_AROUND_BINDING_OFFSETS = (0x16307A4, 0x16307C0, 0x16307DC, 0x16307F8)
+LOOK_AROUND_NONE_INSN = struct.pack("<I", 0x52800001)
 OBJECT_ZOOM_DEFAULT_FMOV = struct.pack("<I", 0x1E2C1001)
 OBJECT_ZOOM_LITERAL_LDR = struct.pack("<I", 0x1C000681)
 NOP_INSN = struct.pack("<I", 0xD503201F)
@@ -41,14 +50,14 @@ PATCHES = [
     (0x142871A, 0x40, 0x5F),
     (0x142871B, 0xF9, 0xD6),
     (0x1428734, 0x40, 0x20),
-    (0x16307A4, 0xE1, 0xC1),
-    (0x16307A5, 0x01, 0x0C),
-    (0x16307C0, 0x01, 0xC1),
-    (0x16307C1, 0x02, 0x0C),
-    (0x16307DC, 0x21, 0xC1),
-    (0x16307DD, 0x02, 0x0C),
-    (0x16307F8, 0x41, 0xC1),
-    (0x16307F9, 0x02, 0x0C),
+    (0x16307A4, 0xE1, 0x01),
+    (0x16307A5, 0x01, 0x00),
+    (0x16307C0, 0x01, 0x01),
+    (0x16307C1, 0x02, 0x00),
+    (0x16307DC, 0x21, 0x01),
+    (0x16307DD, 0x02, 0x00),
+    (0x16307F8, 0x41, 0x01),
+    (0x16307F9, 0x02, 0x00),
     (0x1631428, 0xCA, 0xF4),
     (0x1631429, 0x0F, 0x01),
     (0x163142A, 0xFA, 0x00),
@@ -978,13 +987,22 @@ def apply_zoom_settings(data, object_zoom, report_zoom):
     data[REPORT_ZOOM_MOVK:REPORT_ZOOM_MOVK + 4] = movk
 
 
-def is_zoom_customized_patch(data):
+def disable_look_around_bindings(data):
+    for offset in LOOK_AROUND_BINDING_OFFSETS:
+        data[offset:offset + 4] = LOOK_AROUND_NONE_INSN
+
+
+def is_supported_patched_library(data):
     if len(data) <= REPORT_ZOOM_MOVK + 4:
         return False
 
-    normalized = bytearray(data)
-    apply_zoom_settings(normalized, OBJECT_ZOOM_DEFAULT, REPORT_ZOOM_DEFAULT)
-    return hashlib.sha256(normalized).hexdigest() == PATCHED_SHA256
+    for report_zoom_default in (REPORT_ZOOM_DEFAULT, LEGACY_REPORT_ZOOM_DEFAULT):
+        normalized = bytearray(data)
+        apply_zoom_settings(normalized, OBJECT_ZOOM_DEFAULT, report_zoom_default)
+        digest = hashlib.sha256(normalized).hexdigest()
+        if digest == PATCHED_SHA256 or digest in PREVIOUS_PATCHED_SHA256S:
+            return True
+    return False
 
 
 def read_zoom_setting(name, default, minimum, maximum):
@@ -1029,14 +1047,15 @@ def main():
                 print(f"ERROR: Byte mismatch at 0x{offset:X}")
                 return 1
             data[offset] = new_b
-    elif digest != PATCHED_SHA256 and not is_zoom_customized_patch(data):
+    elif digest != PATCHED_SHA256 and not is_supported_patched_library(data):
         print(f"ERROR: Unexpected libil2cpp.so SHA-256: {digest}")
         print(f"Expected unmodified APK SHA-256:       {ORIG_SHA256}")
         return 1
 
+    disable_look_around_bindings(data)
     apply_zoom_settings(data, object_zoom, report_zoom)
     patched_digest = hashlib.sha256(data).hexdigest()
-    if patched_digest != PATCHED_SHA256 and not is_zoom_customized_patch(data):
+    if patched_digest != PATCHED_SHA256 and not is_supported_patched_library(data):
         print("ERROR: Post-patch SHA-256 verification failed.")
         return 1
 
@@ -1057,7 +1076,7 @@ def main():
     elif patched_digest == digest:
         print("libil2cpp.so already has the requested patches and zoom settings.")
     else:
-        print("Updated libil2cpp.so zoom settings.")
+        print("Updated libil2cpp.so patches and zoom settings.")
     return 0
 
 if __name__ == "__main__":

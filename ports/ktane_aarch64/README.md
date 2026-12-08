@@ -19,11 +19,16 @@
 | A | Select / Interact with module |
 | B | Back / Zoom out from bomb |
 | L1 / R1 | Rotate bomb |
+| L2 | Rotate held object right |
+| R2 | Rotate held object left |
+| X / Y | Flip held object up / down |
 | Select + Start | Exit to EmulationStation |
+
+Camera-look mode is disabled so L2/R2 remain object-rotation inputs. Use B for Back.
 
 ## Graphics configuration
 
-Edit `Ktane-Aarch64.cfg` beside `Ktane-Aarch64.sh` in the ports folder to test graphics overrides.
+Edit the shipped `Ktane-Aarch64.cfg` beside `ua_host64` to test runtime overrides.
 Uncomment one setting at a time, save the file, and relaunch. The launcher logs each accepted
 override and ignores invalid or unsupported entries.
 
@@ -33,13 +38,18 @@ override and ignores invalid or unsupported entries.
   positive number such as `30` requests a fixed frame rate.
 - `UA_SWAP_INTERVAL=1` enables V-sync; `0` disables it and may cause tearing.
 - `UA_OBJECT_ZOOM_SPEED=0.5` sets object-camera zoom speed (valid range `0`-`5`).
-- `UA_REPORT_ZOOM=0.12` sets the static bomb-report zoom value (valid range `0.01`-`10`).
+- `UA_REPORT_ZOOM=0.15` sets the static bomb-report zoom value (valid range `0.01`-`10`).
 - `UA_QUALITY=msaa=0` caps anti-aliasing; other supported quality caps are handled by ua_host64.
 
-All settings are commented out by default, so the existing runtime defaults are unchanged. Zoom
-changes are applied to the patched game library at launch, so edit the config and restart to test
-different values. Lower resolution or quality can improve performance only when the game is limited
-by graphics work.
+## Input configuration
+
+`UA_SWAP_FLIP_DIRECTION=1` reverses the X/Y flip directions; set it to `0` to keep X up / Y down.
+The runtime builder reads this default from the active setting in `Ktane-Aarch64.cfg`.
+
+The checked-in config contains the release overrides: render scale `1`, Android frame pacing,
+swap interval `1`, report zoom `0.15`, and flip-direction swap `1`. Edit the config and restart to
+test different values. Zoom changes are applied to the patched game library at launch. Lower
+resolution or quality can improve performance only when the game is limited by graphics work.
 
 ## Thanks
 
