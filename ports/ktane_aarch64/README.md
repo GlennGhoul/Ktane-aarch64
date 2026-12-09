@@ -9,7 +9,7 @@
 1. Install **Ktane-Aarch64** via PortMaster (or extract ktane_aarch64.zip into your ports/ directory).
 2. Obtain your own v1.10.15 Android .apk of *Keep Talking and Nobody Explodes* (Unity 2022.3.62f3, unmodified libil2cpp.so SHA-256: `85362092c44ff55837abec06cc4004b888bd40a6f032dc3caac6eebe3c6d8070`).
 3. Copy the .apk file into ports/ktane_aarch64/.
-4. Launch **Ktane-Aarch64** from your device. On first run, the script unpacks lib/arm64-v8a/*.so and applies tools/patch_il2cpp.py. Config settings will be applied at launch time.
+4. Launch **Ktane-Aarch64** from your device. On first run, the script unpacks `lib/arm64-v8a/*.so`; later launches only apply the config settings and go to in-game.
 
 ## Controls
 
@@ -25,6 +25,7 @@
 |Right Trigger (R2)|Rotate object counter-clockwise|
 |Left Bumper (L1)|Zoom object out|
 |Right Bumper (R1)|Zoom object in|
+|Select + Start|Exit to EmulationStation|
 
 
 ### Bomb rotation without using the joystick
@@ -37,8 +38,8 @@ Screen is too small, details are difficult to make out? No worry, use the L1/R1 
 
 ## Config settings
 
-Edit `ktane-aarch4/Ktane-Aarch64.cfg` file to override settings.
-Comment/uncomment any setting that you need, save the file, and relaunch. Invalid settings are ignored by the launcher, so you are not likely to crash the game from changing these settings, unless maybe you set a crazy render scale/MSAA level and your device can't handle it.
+Edit `ktane_aarch64/Ktane-Aarch64.cfg` beside `ua_host64` to override settings.
+Comment or uncomment settings, save the file, and relaunch. Only the documented runtime settings are exported; keep values within their documented ranges. The patcher stops startup if either zoom value is invalid.
 
 ### Graphics
 
